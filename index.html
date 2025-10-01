@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike Card</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #da99e7, #e8ff95);
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 350px;
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 220px;
+      transition: transform 0.3s ease;
+    }
+
+    .card img:hover {
+      transform: scale(1.05);
+    }
+
+    .card h2 {
+      margin: 15px 0 5px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Sección colores */
+    .colors {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .color-option {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.3s;
+    }
+
+    .color-option:hover,
+    .color-option.active {
+      border: 2px solid #000;
+    }
+
+    .color-black { background: #000; }
+    .color-red { background: #e50914; }
+    .color-blue { background: #007bff; }
+    .color-green { background: #28a745; }
+
+    /* Sección sizes */
+    .sizes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .size-option {
+      border: 1px solid #ccc;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .size-option:hover,
+    .size-option.active {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    /* Botón */
+    .btn-buy {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .btn-buy:hover {
+      background: #e50914;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="img/77221246007-39-3028.webp" alt="Nike Kyrie 4 Conffeti">
+    <h2>Nike Kyrie 4 Conffeti</h2>
+    <p>Comodidad, estilo y tecnología Air en cada paso. Perfectas para tu día a día.</p>
+    
+    <!-- Colores -->
+    <div class="colors">
+      <div class="color-option color-black active"></div>
+      <div class="color-option color-red"></div>
+      <div class="color-option color-blue"></div>
+      <div class="color-option color-green"></div>
+    </div>
+    
+    <!-- Sizes -->
+    <div class="sizes">
+      <div class="size-option active">38</div>
+      <div class="size-option">39</div>
+      <div class="size-option">40</div>
+      <div class="size-option">41</div>
+      <div class="size-option">42</div>
+    </div>
+    
+    <button class="btn-buy">Comprar</button>
+  </div>
+
+  <script>
+    // Interactividad colores
+    const colors = document.querySelectorAll('.color-option');
+    colors.forEach(c => {
+      c.addEventListener('click', () => {
+        colors.forEach(el => el.classList.remove('active'));
+        c.classList.add('active');
+      });
+    });
+
+    // Interactividad sizes
+    const sizes = document.querySelectorAll('.size-option');
+    sizes.forEach(s => {
+      s.addEventListener('click', () => {
+        sizes.forEach(el => el.classList.remove('active'));
+        s.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
